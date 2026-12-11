@@ -1,0 +1,71 @@
+# Running the simulator
+
+Run commands from the repository root unless stated otherwise. The M28 reorganization changes import paths and entry points, not scientific rules, prompts, seed derivation or log schemas.
+
+## Environment
+
+The source uses Python 3.10+; use a Python version supported by the selected dependencies. `requirements.txt` pins the direct dependencies used in Colab after resolving the requests conflict. It is not a complete transitive lockfile. Record `pip freeze`, Python version, Git commit, GPU and Ollama/model metadata for each experimental campaign. The earlier requirements were pinned to requests 2.32.5; the reported Colab run used 2.34.2. The reorganized code was tested locally with 2.32.5; confirm the new layout again on Colab.
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+For an editable installation with already installed dependencies, `python -m pip install --no-deps -e .` is also available. Classical core has no external runtime dependencies. The optional `llm`, `visualization` and `test` extras in `pyproject.toml` permit smaller environments; they do not replace the pinned direct dependencies for a recorded experiment.
+
+## Classical examples
+
+```bash
+python -m opinion_dynamics.demos.demo --output runs/stub_01
+python -m opinion_dynamics.demos.demo_deffuant --output runs/deffuant_01
+python -m opinion_dynamics.demos.demo_hk --deffuant-dir runs/deffuant_01 --output runs/hk_01
+python -m opinion_dynamics.demos.demo_sensitivity --output runs/sensitivity_01
+```
+
+The stub demo is an integration example, not a scientific baseline. The other examples illustrate implemented dynamics, not the final campaign. Output directories must not exist. Historical archives and graphics are kept under `examples/` without altering their contents. The normalized time uses cumulative individual activations; exposures in the two classical models have different meanings.
+
+## Visualizations of existing classical archives
+
+```bash
+python -m opinion_dynamics.tools.visualize examples/classical/deffuant_demo_output/epsilon_0.3.json --output runs/deffuant_figures_01
+python -m opinion_dynamics.tools.visualize_network examples/classical/hk_demo_output/epsilon_0.125.json --start-time 90 --end-time 100 --output runs/hk_network_01.png
+```
+
+The visualization scripts use the existing classical archive format, not LLM JSONL. Graphs show potential topology or recorded exposure, not directly influence, community membership or echo chambers. For network visualization the end time must be a recorded state and the window is (start, end].
+
+## LLM benchmark and technical pilot
+
+Start Ollama and download `olmo-3:7b-instruct-q4_K_M` before running these commands. On Colab use a GPU runtime and preserve your established installation procedure; GitHub integration is not required. The benchmark writes its JSON in the working directory. Running it from `runs/` keeps the root tidy:
+
+```bash
+(cd runs && python -u -m opinion_dynamics.tools.benchmark_olmo)
+```
+
+Pilot from the repository root:
+
+```bash
+python -u -m opinion_dynamics.llm.simulation \
+  --initial experiments/configs/pilot_initial.json \
+  --output runs/pilot_01.jsonl \
+  --master-seed 42 --horizon 1 --max-retries 1 \
+  --model olmo-3:7b-instruct-q4_K_M \
+  --temperature 0.7 --top-k 40 --top-p 0.9 \
+  --num-ctx 4096 --num-predict 256 --timeout 300
+```
+
+All settings are technical pilot values, not the final campaign. The expected error-free run includes four initialization calls and two exchanges of three calls each. New output names are required; JSONL and CSV are not overwritten. If initialization fails, retain the diagnostic JSONL; CSV is not produced. No checkpoint/resume is available. `runs/` is ignored by Git; copy raw results to persistent storage. The CSV holds descriptive statistics; JSONL preserves states, attempts, prompts, seeds and messages. Derived events are a summary rather than a chronological trace of all calls. No echo chamber metric has been finalized.
+
+## Migration from the flat M27 layout
+
+| Former entry point | Replacement |
+| --- | --- |
+| `python demo.py` | `python -m opinion_dynamics.demos.demo` |
+| `python demo_deffuant.py` | `python -m opinion_dynamics.demos.demo_deffuant` |
+| `python demo_hk.py` | `python -m opinion_dynamics.demos.demo_hk` |
+| `python demo_sensitivity.py` | `python -m opinion_dynamics.demos.demo_sensitivity` |
+| `python visualize.py` | `python -m opinion_dynamics.tools.visualize` |
+| `python visualize_network.py` | `python -m opinion_dynamics.tools.visualize_network` |
+| `python benchmark_olmo.py` | `python -m opinion_dynamics.tools.benchmark_olmo` |
+| `python llm_simulation.py` | `python -m opinion_dynamics.llm.simulation` |
+
+The `llm_` prefix is replaced by the `opinion_dynamics.llm` package. `domain` belongs to `core`; the existing classical scheduling and observation modules belong to `classical`. Demo defaults now write below `runs/`, and HK reads the historical Deffuant example directory by default. Previous notebooks must update paths and module entry points. The existing JSONL analysis cells can be reused with the new log path. For historical documentation see [M11–M13 README](../history/README.md) and [M27 README](../history/README_M27.md); their commands and paths refer to the old layout.

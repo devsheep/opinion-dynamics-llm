@@ -1,0 +1,44 @@
+# Python and packaging
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.pyvenv/
+.venv/
+venv/
+env/
+build/
+dist/
+.coverage
+htmlcov/
+# Editor and notebooks
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.DS_Store
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Generated outputs (historical examples remain tracked)
+/runs/*
+!/runs/.gitkeep
+/results/
+/outputs/
+/demo_output/
+/deffuant_demo_output/
+/hk_demo_output/
+/sensitivity_output/
+*.jsonl
+*.log
+benchmark_olmo_*.json
+pilot_*.csv
+# Model weights and archives
+models/
+*.gguf
+*.safetensors
+*.zip
