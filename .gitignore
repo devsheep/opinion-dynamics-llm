@@ -1,0 +1,45 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated experimental results
+*.jsonl
+*.log
+benchmark_olmo_*.json
+pilot_*.csv
+results/
+runs/
+outputs/
+
+# Models
+models/
+*.gguf
+*.safetensors
+
+# Temporary files
+*.zip
+.DS_Store
+

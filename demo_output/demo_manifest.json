@@ -1,0 +1,88 @@
+{
+  "purpose": "integration_demo_only",
+  "python": "3.13.5",
+  "implementation": "CPython",
+  "horizon": 2,
+  "population": 4,
+  "observations": [
+    {
+      "metric": "mean",
+      "every": "1",
+      "window": null
+    },
+    {
+      "metric": "variance",
+      "every": "1",
+      "window": null
+    },
+    {
+      "metric": "exposure_counts",
+      "every": "1",
+      "window": "1"
+    }
+  ],
+  "runs": {
+    "pairwise_stub": {
+      "model": "DemoSwap",
+      "policy": "PairwisePolicy",
+      "archive": "pairwise_stub.json",
+      "batch_size": 2,
+      "steps": 4,
+      "activations": 8,
+      "normalized_time": "2",
+      "seed_scheduling": 42,
+      "rng": "random.Random / Mersenne Twister",
+      "exposures": 8,
+      "structural_verification": "passed",
+      "final_opinions": [
+        [
+          10,
+          0.875
+        ],
+        [
+          20,
+          0.625
+        ],
+        [
+          30,
+          0.375
+        ],
+        [
+          40,
+          0.125
+        ]
+      ]
+    },
+    "global_stub": {
+      "model": "DemoRotate",
+      "policy": "SynchronousPolicy",
+      "archive": "global_stub.json",
+      "batch_size": 4,
+      "steps": 2,
+      "activations": 8,
+      "normalized_time": "2",
+      "seed_scheduling": null,
+      "rng": null,
+      "exposures": 8,
+      "structural_verification": "passed",
+      "final_opinions": [
+        [
+          10,
+          0.625
+        ],
+        [
+          20,
+          0.875
+        ],
+        [
+          30,
+          0.125
+        ],
+        [
+          40,
+          0.375
+        ]
+      ]
+    }
+  }
+}
