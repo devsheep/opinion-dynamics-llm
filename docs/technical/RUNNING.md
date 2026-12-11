@@ -69,3 +69,12 @@ All settings are technical pilot values, not the final campaign. The expected er
 | `python llm_simulation.py` | `python -m opinion_dynamics.llm.simulation` |
 
 The `llm_` prefix is replaced by the `opinion_dynamics.llm` package. `domain` belongs to `core`; the existing classical scheduling and observation modules belong to `classical`. Demo defaults now write below `runs/`, and HK reads the historical Deffuant example directory by default. Previous notebooks must update paths and module entry points. The existing JSONL analysis cells can be reused with the new log path. For historical documentation see [M11–M13 README](../history/README.md) and [M27 README](../history/README_M27.md); their commands and paths refer to the old layout.
+
+## M32.1 — Analisi di una replica completa
+Installare il gruppo analysis (o il requirements completo). Il comando non effettua nuove inferenze e non modifica il log originale. Per un pilot LLM già completo con T=1:
+
+```bash
+python -m opinion_dynamics.tools.analyze_run --model llm --input runs/pilot_01.jsonl --output runs/pilot_metrics.json --horizon 1 --width 1
+```
+
+Per una replica classica a T=20 usare `--model deffuant` o `--model hk`, `--input` con l'archivio JSON EventCollector e `--horizon 20 --width 5`. L'output non sovrascrive file esistenti. `--bandwidth` è riservato alle verifiche di sensibilità con valore comune all'interno di un blocco; default Scott sullo stato iniziale. Vedere `docs/research/M31_PROTOCOL.md` per convenzioni e limiti. L'analisi di una singola replica non è l'aggregazione finale delle 20 repliche.

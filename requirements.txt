@@ -3,4 +3,5 @@ requests==2.34.2
 pytest==9.0.2
 matplotlib==3.10.8
 networkx==3.6.1
+numpy>=2,<3
 -e .

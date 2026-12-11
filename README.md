@@ -43,7 +43,7 @@ Ogni scambio sociale nel sistema LLM si articola in tre fasi:
 
 Gli agenti hanno accesso al proprio stato corrente e allo scambio in corso, senza una memoria episodica delle interazioni precedenti. I log dettagliati vengono conservati per l'analisi del ricercatore. L'ordine degli interlocutori disponibili viene rimescolato in modo riproducibile.
 
-Il confronto sperimentale prevede condizioni iniziali appaiate, esecuzioni ripetute, flussi pseudocasuali controllati e una normalizzazione del tempo basata sul numero cumulativo di attivazioni individuali. L'allineamento temporale, le metriche definitive e la configurazione sperimentale completa sono ancora da definire.
+Il confronto sperimentale prevede condizioni iniziali appaiate, esecuzioni ripetute, flussi pseudocasuali controllati e una normalizzazione del tempo basata sul numero cumulativo di attivazioni individuali. Il protocollo sperimentale prevede 50 agenti, 20 blocchi appaiati, 17 configurazioni e un orizzonte normalizzato di 20. Le metriche DER, S e Q sono implementate e verificate offline; la campagna sperimentale non è ancora avviata.
 
 La sola dispersione numerica delle opinioni non è sufficiente per identificare una camera dell'eco: occorre considerare anche la struttura delle interazioni e l'esposizione selettiva nel tempo.
 
@@ -52,7 +52,7 @@ La sola dispersione numerica delle opinioni non è sufficiente per identificare 
 - Implementazione dei motori classici e del sistema di simulazione basato su LLM completata.
 - 291 test offline superati nella versione M27 e dopo la riorganizzazione del repository. La suite utilizza risposte simulate per verificare la componente LLM senza inferenze reali.
 - Benchmark preliminare di OLMo e collaudo tecnico con quattro agenti completati su Google Colab (NVIDIA Tesla T4).
-- Definizione del protocollo comparativo, delle metriche di polarizzazione e delle camere dell'eco, ed elaborazione statistica dei risultati ancora da svolgere.
+- Protocollo comparativo definito e metriche implementate offline; orchestrazione delle repliche, collaudo con 50 agenti e analisi statistica ancora da svolgere.
 
 ### Collaudo tecnico preliminare
 
@@ -110,7 +110,7 @@ Le risposte degli LLM dipendono dal modello preaddestrato, dalle successive proc
 
 Le posizioni numeriche dichiarate dagli agenti sono variabili operative della simulazione, non misurazioni di credenze interne. Un aggiornamento testuale o numerico non dimostra l'esistenza di un autentico cambiamento cognitivo.
 
-Il sistema attuale utilizza un unico LLM condiviso e un solo argomento di discussione; non è stata effettuata una validazione empirica rispetto a dati sociali umani. I meccanismi di esposizione dei modelli classici e degli agenti LLM differiscono: il protocollo sperimentale definitivo dovrà tenere conto di tali differenze. Il pilot attuale è troppo limitato per consentire generalizzazioni.
+Il sistema attuale utilizza un unico LLM condiviso e un solo argomento di discussione; non è stata effettuata una validazione empirica rispetto a dati sociali umani. I meccanismi di esposizione dei modelli classici e degli agenti LLM differiscono: il protocollo sperimentale definitivo dovrà tenere conto di tali differenze. Il [protocollo sperimentale](docs/research/M31_PROTOCOL.md) esplicita le scelte di misurazione e i loro limiti. Il pilot attuale è troppo limitato per consentire generalizzazioni.
 
 ## Riferimenti bibliografici essenziali
 

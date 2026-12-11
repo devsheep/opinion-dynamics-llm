@@ -146,3 +146,18 @@ Decisioni concordate: due attivazioni per scambio completo; P1 fallito = una; P2
 - Collaudo tecnico reale completato secondo gli output riportati dallo studente: 291 test, benchmark 5/5 inferenze e 3/3 micro-prove, pilot 10/10 tentativi e 2/2 scambi senza errori. Vedi `M28_PILOT.md`. Salvataggio dei dati grezzi non confermato.
 - Repository GitHub privato creato e primo push confermato dallo studente; nessuna integrazione GitHub–Colab, scelta esplicita di rinviarla. Refactoring organizzativo circoscritto prima della campagna: struttura a package, README scientifico, guide e dati demo separati. Test offline post-refactoring: 291 superati. Non è una nuova baseline.
 - Fase 4: collaudo tecnico positivo sulla versione M27; verificare i nuovi percorsi su Colab e conservare gli artefatti. Fase 5: definire protocollo, metriche di polarizzazione e echo chambers, riferimenti classici, N/T/R, criteri di ammissione e comparabilità prima delle repliche. Discussione sociologica del pilot ancora aperta.
+
+### M29 — 11 dicembre 2026 (in corso, fino a M29.28)
+- Polarizzazione distributiva: separazione, coesione e masse relative dei gruppi; dispersione distinta dalla polarizzazione, disaccordo distinto dall'antagonismo. K-means e DBSCAN discussi come strumenti interpretativi, non regole generative; rischio di partizioni imposte o concatenamento.
+- ER discreto e DER continuo, KDE, bandwidth ed effetti ai bordi affrontati teoricamente. Esercizio numerico M29.19 rinviato. ER/DER restano candidati; nessuna metrica definitiva.
+- Preferenza dello studente: bandwidth selezionata dai dati con regola comune. Da verificare stabilità tra modelli e tempi, casi di consenso esatto, sensibilità a bandwidth comuni fisse, alpha, normalizzazione e correzione ai bordi. Distinguere il funzionale DER dall'estimatore originale e dalle eventuali approssimazioni. Le osservazioni degli agenti non sono necessariamente i.i.d.
+- Vincolo esplicito per la produzione scientifica: dedicare spazio nel report d'esame (metodologia e limiti) e nella tesi (validità del costrutto, comparabilità e robustezza) al controllo della misurazione, oltre al controllo delle condizioni generative. Riportare solo controlli effettivamente svolti.
+- Approfondimenti identitari e affettivi per la tesi, non baseline. Prossimo: criticità della scelta automatica della bandwidth, definizione di criteri di verifica prima della campagna.
+
+### M29–M31 — Disegno sperimentale concordato
+- M29: DER con KDE gaussiana, Scott calibrata inizialmente e fissa entro il blocco appaiato, α=0.5, consenso esplicito a zero, correzione ai bordi; scelta pragmatica per l'esame. Approfondimenti sulla bandwidth rimandati alla tesi.
+- M30: S e Q distinti, reti per quattro finestre; nessuna classificazione automatica delle echo chambers.
+- M31: 50 agenti, 20 blocchi appaiati, T=20, uniforme casuale, 17 configurazioni (12 Deffuant, 4 HK, 1 LLM), 340 simulazioni previste. Variare ε e μ nei classici su richiesta dello studente. Budget 20–40 euro orientativo. Protocollo e limiti in [M31_PROTOCOL.md](M31_PROTOCOL.md).
+### M32.1 — Metriche offline
+- Implementati DER, S, Q, statistiche descrittive, adattatori per log esistenti, finestre e CLI di analisi. 311 test superati (291 preesistenti + 20 nuovi); verifica sintetica e limiti riportati nel protocollo. Nessun nuovo pilot reale né campagna.
+- Prossimo M32.2: orchestrazione con esecuzione e ripresa a livello di replica; poi pilot 50 agenti, stima prestazioni/costi e campagna.

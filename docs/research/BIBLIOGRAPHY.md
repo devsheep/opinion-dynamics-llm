@@ -81,3 +81,10 @@ Letture consigliate, non ancora completate; abstract e metadati consultati dal t
 - Ollama, tag esatto https://ollama.com/library/olmo-3:7b-instruct-q4_K_M e API chat https://docs.ollama.com/api/chat (consultati 10 dicembre 2026).
 Le letture integrali autonome non risultano confermate; i riferimenti già presenti vanno considerati unici, non nuove opere.
 
+
+## M29–M30 — Misurazione della polarizzazione
+Riferimenti discussi, non nuove letture obbligatorie; non si attesta lettura integrale.
+- Esteban e Ray (1994), On the Measurement of Polarization, Econometrica 62(4), 819–851.
+- Duclos, Esteban e Ray (2004), Polarization: Concepts, Measurement, Estimation, Econometrica 72(6), 1737–1772.
+- Iyengar, Sood e Lelkes (2012), Affect, Not Ideology: A Social Identity Perspective on Polarization. DOI: 10.1093/poq/nfs038.
+- Iyengar et al. (2019), The Origins and Consequences of Affective Polarization in the United States. DOI: 10.1146/annurev-polisci-051117-073034.

@@ -149,3 +149,14 @@ Altre decisioni del dialogo M16–M18: reciprocità, sequenzialità, scambio sin
 
 ## M24 — R98 (11 dicembre 2026)
 **Scelta della proposizione sociale.** Lo studente preferisce un tema estraneo all’AI con molteplici dimensioni argomentative ma misurabile su una scala scalare; accetta il reddito di base universale e osserva che i limiti metodologici sono difficilmente eliminabili. Precisazione del tutor: fissare la formulazione, la lingua e la scala, esplicitare le ambiguità di attuazione e limitare la generalizzazione. Nessuna evidenza empirica di neutralità o minore bias.
+
+## M29 — R99–R102 (11 dicembre 2026)
+
+| ID | Riflessione dello studente (parafrasi) | Precisazione metodologica del tutor |
+|---|---|---|
+| R99 | La polarizzazione richiede gruppi distanti, consenso interno e numerosità relativa significativa; il dissenso di pochi non equivale a una contrapposizione collettiva. Media e varianza uguali possono descrivere distribuzioni diverse. | Separare dispersione, polarizzazione distributiva e segregazione relazionale; distinguere limiti descrittivi da errori di stima. |
+| R100 | Distanza ideologica e antagonismo non coincidono: il dialogo rispettoso è compatibile con il dissenso. Lo studente ritiene particolarmente importanti identità sociale, competizione intergruppo, percezione della minaccia, stereotipizzazione e moralizzazione del disaccordo. | Possibili meccanismi, non una sequenza causale necessaria né condizioni sufficienti. Approfondimento teorico per la tesi, non estensione della baseline d'esame. |
+| R101 | Una rappresentazione intermedia come il clustering può risultare fuorviante; procedure di smussamento diverse compromettono il confronto tra modelli. | Validità del costrutto e comparabilità della misura; distinguere modello generativo e strumento di analisi. |
+| R102 | Lo studente vuole dare rilievo esplicito al rigore della misurazione sia nel report d'esame sia nella futura tesi; preferisce una bandwidth determinata adattivamente dai dati. | Preferenza preliminare, non scelta definitiva. La stessa regola può produrre risoluzioni diverse; verificare sensibilità, trattamento dei bordi e consenso esatto, prima di scegliere l'indice e il protocollo. |
+
+Osservazione sul pilot M28: lo studente sottolinea che la sequenza di interazioni effettive condiziona l'evoluzione collettiva; il tutor distingue opportunità, selezione e regola di influenza. Nessuna generalizzazione dal singolo pilot.

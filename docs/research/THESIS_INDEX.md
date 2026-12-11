@@ -75,6 +75,8 @@ Titolo provvisorio: Modellazione computazionale dei fenomeni sociali mediante si
 
 4.28 Confronto sistematico fra DeGroot, Deffuant–Weisbuch e Hegselmann–Krause: formalismo matriciale comune, influenza fissa e selettiva, interazioni bilaterali e aggregazione sincrona, invarianti, convergenza, stocasticità e assunzioni sociologiche.
 
+4.29 Polarizzazione ideologica e affettiva; disaccordo e antagonismo; identità sociale, competizione intergruppo, percezione della minaccia, stereotipizzazione e moralizzazione del disaccordo come possibili meccanismi (R99–R100).
+
 ## 5. Problemi epistemologici della modellazione sociale
 5.1 Il problema della circolarità  
 5.2 Equifinalità dei modelli  
@@ -100,6 +102,8 @@ Titolo provvisorio: Modellazione computazionale dei fenomeni sociali mediante si
 5.20 Echo chambers e bolle epistemiche: segregazione informativa, esposizione selettiva, fiducia e discredito delle fonti; confronto tra definizioni filosofiche e operazionalizzazioni empiriche, limiti dei modelli a confidenza limitata
 
 5.21 Polarizzazione delle opinioni come costrutto distributivo e distinzione fra fenomeno da spiegare e meccanismi esplicativi; equivalenza distributiva, stato e processo (R45–R46)
+
+5.22 Validità del costrutto e dipendenza della misurazione dalla rappresentazione: distinzione fra dispersione, polarizzazione distributiva e segregazione relazionale; assunzioni del clustering e della stima di densità (R99–R102).
 
 ## 6. Epistemologia della simulazione sociale mediante LLM
 Priorità teorica elevata, esplicitamente richiesta dallo studente il 1 dicembre 2026: sviluppare questo capitolo come nucleo portante della futura tesi, senza estendere la baseline d’esame.
@@ -194,3 +198,13 @@ Indice incrementale, non testo della tesi. Solo al termine si estrarrà il mater
 7.34 Orizzonte temporale ed esposizioni osservabili: conteggio delle attivazioni negli scambi falliti, esclusione dei retry dal tempo sociale, completamento dell'ultimo scambio e overshoot controllato; tracciabilità delle decisioni valide e dei fallimenti computazionali (M25–M26). Distinguere input presentato al client, consegna e comprensione; confronto temporale effettivo da definire nel protocollo sperimentale.
 
 7.35 Controllo dell’ordine dei candidati, separazione dei flussi pseudocasuali, integrazione e tracciabilità delle repliche: bias posizionale, retry, metadati e limiti della riproducibilità (M27).
+
+7.36 Operazionalizzazione della polarizzazione distributiva: misure descrittive, ER discreto, DER continuo, stima di densità e limiti per popolazioni finite; confronto tra funzionale teorico ed estimatori (M29).
+
+7.37 Comparabilità del protocollo di misurazione: controllo distinto da quello delle condizioni generative; bandwidth fissa o selezionata dai dati, sensibilità ai parametri, correzione ai bordi, casi degeneri, robustezza e predefinizione delle procedure (R101–R102). Scelte definitive ancora aperte.
+
+Nota per la futura estrazione del report d'esame: includere sinteticamente il rigore del protocollo di misurazione e le relative limitazioni, senza anticipare controlli non effettuati.
+
+7.38 Disegno appaiato e analisi di sensibilità fattoriale dei modelli classici; finestre temporali, definizione delle reti effettive e non equivalenza dei tipi di esposizione; unità statistica replica e bootstrap appaiato (M30–M31).
+
+7.39 Validazione numerica e sensibilità delle metriche distributive e relazionali: limiti del quasi consenso con KDE a bandwidth fissa, effetti ai bordi, reti sparse e comunità ideologicamente eterogenee (M32.1).
