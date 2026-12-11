@@ -29,3 +29,16 @@ Gli ordinamenti dei casi sintetici scelti sono in larga parte stabili, non i liv
 
 ## Stato
 Metriche e adattatori implementati in M32.1. Orchestrazione, manifest dei seed, politica di ripresa e registrazione errori della campagna, verifica di contesto/latenza con 50 agenti e aggregazione statistica M33 ancora da implementare. Nessuna esecuzione reale nuova.
+
+### M32.2 — Manifest ed esecuzione
+Seed master 42 proposto dal tutor (modificabile solo alla creazione del manifest);
+seed separati SHA-256 per inizializzazione, scheduling classico e master LLM per
+blocco; stesso seed Deffuant fra le 12 configurazioni del blocco. Pilot con seed
+namespace separato, N=50, T=1, una replica LLM, non incluso nella campagna.
+Manifest e sorgente verificati prima della ripresa, digest modello e versione
+Ollama costanti nella root LLM, metadati ambiente per tentativo. Ripresa a livello
+di simulazione, conservazione dei tentativi falliti e marker di completamento con
+hash dei dati grezzi, metriche e metadati. Il completamento strutturale non è un
+criterio di qualità scientifica; errori e retry restano visibili. Criteri di qualità
+LLM e fattibilità di contesto da verificare prima della campagna, nessuna nuova
+regola di influenza o selezione introdotta.

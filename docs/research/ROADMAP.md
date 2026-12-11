@@ -161,3 +161,14 @@ Decisioni concordate: due attivazioni per scambio completo; P1 fallito = una; P2
 ### M32.1 — Metriche offline
 - Implementati DER, S, Q, statistiche descrittive, adattatori per log esistenti, finestre e CLI di analisi. 311 test superati (291 preesistenti + 20 nuovi); verifica sintetica e limiti riportati nel protocollo. Nessun nuovo pilot reale né campagna.
 - Prossimo M32.2: orchestrazione con esecuzione e ripresa a livello di replica; poi pilot 50 agenti, stima prestazioni/costi e campagna.
+
+### M32.2 — Orchestrazione offline
+- Studente conferma installazione/verifica M32.1 su Colab; nessun Python locale.
+- Manifest deterministico per 340 simulazioni, seed master 42 proposto, ripresa
+  sequenziale a livello di singola simulazione, log e hash di completamento;
+  pilot separato N=50 T=1. Nessuna modifica alle dinamiche.
+- 317 test offline superati (6 nuovi), incluso pilot simulato con client fittizio,
+  ripartenza dopo errore, integrità e appaiamento. Non eseguita la campagna reale.
+- Prossimo M32.3: eseguire pilot reale su Colab GPU, verificare digest/runtime,
+  token, errori, latenza e persistenza; concordare criteri di qualità prima
+  dell'avvio della campagna a pagamento.

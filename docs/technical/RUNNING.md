@@ -78,3 +78,62 @@ python -m opinion_dynamics.tools.analyze_run --model llm --input runs/pilot_01.j
 ```
 
 Per una replica classica a T=20 usare `--model deffuant` o `--model hk`, `--input` con l'archivio JSON EventCollector e `--horizon 20 --width 5`. L'output non sovrascrive file esistenti. `--bandwidth` è riservato alle verifiche di sensibilità con valore comune all'interno di un blocco; default Scott sullo stato iniziale. Vedere `docs/research/M31_PROTOCOL.md` per convenzioni e limiti. L'analisi di una singola replica non è l'aggregazione finale delle 20 repliche.
+
+## M32.2 — Orchestrazione della campagna (Colab o Linux remoto)
+
+Dalla root del repository, con le dipendenze installate. Nessun Python locale richiesto.
+Il comando `plan` crea una nuova directory e il manifest con popolazioni, seed,
+parametri, bandwidth per blocco, versione dei prompt e hash del sorgente. Non
+esegue inferenze. Non modificare manifest o sorgente durante una campagna.
+
+Pilot separato con 50 agenti e T=1, **dopo** aver avviato Ollama e scaricato il modello
+come in M28. Scegliere una directory persistente nuova, ad esempio su Drive montato:
+
+```bash
+python -m opinion_dynamics.tools.campaign plan --profile pilot --root /content/drive/MyDrive/OpinionDynamics/M32_pilot
+python -u -m opinion_dynamics.tools.campaign run --model llm --root /content/drive/MyDrive/OpinionDynamics/M32_pilot
+```
+
+Il pilot usa una popolazione separata dalla campagna e non entra nelle 20 repliche.
+Il file `replicas/r01/llm/complete.json` indica la directory `attempt-*` valida;
+leggere `diagnostics.json` al suo interno: chiamate P0–P3, errori, token massimi
+per fase, secondi server e wall-clock, dimensione del JSONL. I token riportati dal
+server non garantiscono da soli l'assenza di troncamento dell'input. Non avviare
+la campagna LLM prima di discutere esito e criteri di qualità del pilot.
+
+Campagna definitiva (quando autorizzata):
+
+```bash
+python -m opinion_dynamics.tools.campaign plan --profile campaign --root runs/campaign_01
+python -u -m opinion_dynamics.tools.campaign run --model classical --root runs/campaign_01
+python -m opinion_dynamics.tools.campaign status --root runs/campaign_01
+# dopo pilot e verifica dell'ambiente LLM:
+python -u -m opinion_dynamics.tools.campaign run --model llm --limit 1 --root runs/campaign_01
+```
+
+Usare una directory su disco persistente (non solo `runs/` su Colab effimero),
+e sostituire i percorsi coerentemente. Ripetendo il comando `run` si saltano
+le simulazioni completate con marker e hash validi, e si riparte da quella
+incompleta con la stessa inizializzazione e seed in una nuova directory di tentativo.
+`--limit` conta solo nuove esecuzioni. Non usare più processi sulla stessa root;
+non è previsto locking distribuito. Conservare tutti i tentativi e non eliminare
+selettivamente repliche con esiti sociali inattesi. In caso di errore sollevato
+il runner si ferma; esaminare `failure.json` e il log parziale prima di ripetere.
+I fallimenti P1–P3 già gestiti dal motore restano registrati anche se il run
+raggiunge l'orizzonte; il marker certifica completamento strutturale, non qualità.
+Non c'è ancora una soglia di ammissione scientifica né uno stop automatico su
+errori di comunicazione ripetuti gestiti dal motore; monitorare il pilot e le
+prime repliche. Nessun checkpoint a metà replica. Se fallisce la post-analisi,
+una nuova esecuzione del comando riparte dall'inizio della replica; il log grezzo
+precedente resta disponibile per analisi manuale. Un marker corrotto blocca il
+runner anziché far ripetere silenziosamente la replica.
+
+Il manifest controlla l'hash del sorgente, non l'identità dell'intero ambiente;
+ogni tentativo registra versioni Python e dipendenze. Prima delle repliche LLM
+reali vengono interrogati tag/digest e versione Ollama, che devono rimanere
+invariati nella stessa root. La GPU locale è registrata se `nvidia-smi` è disponibile
+(non identifica una GPU remota dietro `--base-url`). Non si garantiscono identici
+risultati LLM bit per bit su hardware o runtime diversi. La pubblicazione del marker
+usa un file temporaneo e `os.replace`; su Drive montato la durabilità effettiva
+ dipende anche dalla sincronizzazione remota. Fare backup e non terminare il
+runtime prima del completamento del salvataggio.

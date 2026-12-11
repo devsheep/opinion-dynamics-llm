@@ -262,3 +262,14 @@ Ispezionare `domain.py`, `opinion_model.py`, `scheduling.py`, `scheduler.py`, `e
 - Dettagli delle convenzioni e sensibilità sintetica in `docs/research/M31_PROTOCOL.md`. DER: quadratura O(G) per la somma delle distanze dopo la KDE O(NG); verificata contro quadratura diretta, normalizzazione, simmetria, raffinamento della griglia. Il consenso speciale a zero è discontinuo rispetto al quasi consenso con h fisso; limite da dichiarare. S non definita per scelta vuota, Q non definita per rete vuota; nessuna imputazione.
 - Adattatori: lettura dei log classici EventCollector e JSONL LLM con marker di completamento, eventi interi assegnati per tempo di completamento, snapshot e attivazioni effettivi. Esclusione dei log abortiti/incompleti; fallimenti P1/P2/P3 registrati separatamente. Rete LLM con arco soltanto se P2 ha prodotto reply; S su P1 valida. Nessuna equivalenza causale tra eventi nei diversi paradigmi.
 - 311 test passati (1,32 s), 20 nuovi; inclusi fake LLM completo e fallimenti P1–P3, overshoot, confini, rete vuota e log incompleto. Nessun test con OLMo reale. CLI analisi di singola replica, non ancora orchestratore.
+
+### M32.2 — Orchestratore
+`tools/campaign.py`: CLI plan/run/status, profili pilot e campaign; manifest
+congelato e validato per uguaglianza con il piano deterministico; hash del codice
+Python; runner sequenziale con tentativi a directory unica, marker finale e hash
+SHA-256 dei file. Riutilizza Scheduler, run_replica, adattatori M32.1 e metriche
+esistenti. Non riprende uno stato in-memory, non implementa locking distribuito,
+non modifica gli engine. Diagnostica LLM da log: tentativi per fase, errori,
+scambi completi/parziali, token massimi, tempi e dimensioni. Identità server
+Ollama controllata tramite digest e versione, ambiente registrato. Guida in RUNNING.
+Test offline con classici reali e LLM fittizio, non benchmark della GPU.

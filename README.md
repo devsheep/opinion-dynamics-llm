@@ -124,3 +124,12 @@ La [bibliografia di lavoro](docs/research/BIBLIOGRAPHY.md) raccoglie gli ulterio
 ---
 
 **Stato del progetto:** ricerca universitaria in corso. Non sono ancora state formulate conclusioni definitive sulla polarizzazione o sulla formazione delle camere dell'eco.
+
+### M32.2 — Campagna sperimentale riproducibile
+
+`python -m opinion_dynamics.tools.campaign --help` espone i comandi `plan`,
+`run` e `status`. Il profilo `campaign` definisce le 340 simulazioni concordate;
+`pilot` definisce una prova separata con 50 agenti e T=1. Il runner conserva
+manifest, tentativi e risultati, permette di saltare simulazioni già completate
+e non modifica le dinamiche. Consultare [la guida operativa](docs/technical/RUNNING.md)
+prima di avviare inferenze reali. Validazione offline: 317 test.
